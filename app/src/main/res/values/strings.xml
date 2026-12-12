@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Chroma Lens</string>
+    <string name="share_label">Inspect in Chroma Lens</string>
+    <string name="process_text_label">Inspect in Chroma Lens</string>
+    <string name="tile_label">Inspect clipboard</string>
+    <string name="shortcut_clipboard_short">Inspect clipboard</string>
+    <string name="shortcut_clipboard_long">Inspect copied image or link</string>
+</resources>

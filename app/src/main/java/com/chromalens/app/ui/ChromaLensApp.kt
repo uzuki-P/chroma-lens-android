@@ -74,6 +74,7 @@ fun ChromaLensApp(
     var showSettings by rememberSaveable { mutableStateOf(false) }
     var showGuide by rememberSaveable { mutableStateOf(false) }
     var showLinkDialog by rememberSaveable { mutableStateOf(false) }
+    var showLeaveDialog by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(viewModel) {
         viewModel.messages.collectLatest { message ->
@@ -87,6 +88,7 @@ fun ChromaLensApp(
     val openPicker = { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
 
     BackHandler(enabled = showSettings) { showSettings = false }
+    BackHandler(enabled = !showSettings && state.image != null) { showLeaveDialog = true }
 
     AnimatedContent(
         targetState = showSettings,
@@ -191,6 +193,20 @@ fun ChromaLensApp(
 
     if (showGuide) {
         GuideSheet(onDismiss = { showGuide = false }, onLoadSample = viewModel::loadSample)
+    }
+    if (showLeaveDialog && state.image != null) {
+        AlertDialog(
+            onDismissRequest = { showLeaveDialog = false },
+            title = { Text("Back to home?") },
+            text = { Text("This closes the current image.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    showLeaveDialog = false
+                    viewModel.closeImage()
+                }) { Text("Go home") }
+            },
+            dismissButton = { TextButton(onClick = { showLeaveDialog = false }) { Text("Stay") } },
+        )
     }
     if (showLinkDialog) {
         LinkDialog(

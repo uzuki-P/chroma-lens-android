@@ -14,8 +14,8 @@ android {
         applicationId = "com.chromalens.app"
         minSdk = 29
         targetSdk = 36
-        versionCode = 4
-        versionName = "0.1.3"
+        versionCode = 5
+        versionName = "0.1.4"
     }
 
     // Release signing: optional git-ignored keystore.properties at repo root.

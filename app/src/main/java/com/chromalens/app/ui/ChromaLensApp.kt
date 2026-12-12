@@ -54,6 +54,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.chromalens.app.InspectorViewModel
 import com.chromalens.app.settings.AppSettings
+import kotlinx.coroutines.flow.collectLatest
 
 @Composable
 fun ChromaLensApp(
@@ -75,8 +76,7 @@ fun ChromaLensApp(
     var showLinkDialog by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(viewModel) {
-        viewModel.messages.collect { message ->
-            snackbar.currentSnackbarData?.dismiss()
+        viewModel.messages.collectLatest { message ->
             snackbar.showSnackbar(message)
         }
     }

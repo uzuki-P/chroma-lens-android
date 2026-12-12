@@ -131,9 +131,6 @@ class InspectorViewModel(app: Application) : AndroidViewModel(app) {
             }
             s.copy(lockedPixel = pixel, livePixel = null, inspector = inspector)
         }
-        if (asReference && (mode == InspectionMode.TOLERANCE || mode == InspectionMode.AMPLIFY)) {
-            emit("Reference color set to ${pixel.hex}")
-        }
     }
 
     // ---- Sources ---------------------------------------------------------------------------

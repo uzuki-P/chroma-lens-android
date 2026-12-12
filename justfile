@@ -23,6 +23,11 @@ stage-apk:
     ver="$(sed -n 's/.*versionName = "\(.*\)"/\1/p' app/build.gradle.kts | head -1)"
     bash scripts/stage-artifact '{{apk_output}}' '{{app_id}}' "$ver" _apk
 
+# Wait for the GitHub Actions APK build of the pushed HEAD, save it in _apk/, and share it via Gokapi.
+[linux]
+ci-apk:
+    bash scripts/ci-apk
+
 # Build and stage the release APK, then upload the staged copy via Gokapi.
 build-apk: stage-apk
     #!/usr/bin/env bash
